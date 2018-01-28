@@ -7,7 +7,7 @@ Click on a method name to get more information.
 * [GetMulFaxStatus](https://github.com/mfridman/srfax/wiki/GetMulFaxStatus)
 * [ForwardFax](https://github.com/mfridman/srfax/wiki/ForwardFax) *not yet implemented*
 * [GetFaxInbox](https://github.com/mfridman/srfax/wiki/GetFaxInbox)
-* [GetFaxOutbox](https://github.com/mfridman/srfax/wiki/GetFaxOutbox)
+* [GetFaxOutbox](https://github.com/mfridman/srfax/wiki/_GetFaxOutbox)
 * [RetrieveFax](https://github.com/mfridman/srfax/wiki/RetrieveFax)
 * [UpdateViewedStatus](https://github.com/mfridman/srfax/wiki/UpdateViewedStatus)
 * [DeleteFax](https://github.com/mfridman/srfax/wiki/DeleteFax)
