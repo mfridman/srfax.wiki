@@ -1,4 +1,6 @@
-See the [Get_Fax_Usage](https://www.srfax.com/api-page/get_fax_usage/) docs for more info.
+See the official [Get_Fax_Usage](https://www.srfax.com/api-page/get_fax_usage/) docs for more info.
+
+***
 
 This methods accepts options via `FaxUsageOptions`:
 
@@ -10,6 +12,8 @@ opts := srfax.FaxUsageOptions{
 	IncludeSubUsers: "Y",        // "Y" will include all usage by sub users of the account
 }
 ```
+
+***
 
 On a brand new account, no usage, the response from `client.GetFaxUsage()` will be:
 
