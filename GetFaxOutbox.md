@@ -1,4 +1,4 @@
-See the official [Get_Fax_Usage](https://www.srfax.com/api-page/get_fax_outbox/) docs for more info.
+See the official [Get_Fax_Outbox](https://www.srfax.com/api-page/get_fax_outbox/) docs for more info.
 
 ***
 
