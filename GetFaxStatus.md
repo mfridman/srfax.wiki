@@ -1,1 +1,42 @@
-## GetFaxStatus
+See the official [Get_faxstatus](https://www.srfax.com/api-page/get_faxstatus/) docs for more info.
+
+***
+
+This method accepts a single argument, the `FaxDetailsID` which is returned from a `QueueFax` or `ForwardFax` operation.
+
+```go
+// setup a client
+client, err := srfax.NewClient(srfax.ClientCfg{ID: id, Pwd: pwd})
+if err != nil {
+	log.Fatalln(err)
+}
+
+resp, err := client.GetFaxStatus(383721942)
+if err != nil {
+	log.Fatalln(err)
+}
+
+srfax.PP(resp)
+```
+
+Output:
+
+```json
+{
+  "Status": "Success",
+  "Result": {
+    "FileName": "20180220191647_45|383721942",
+    "SentStatus": "Sent",
+    "DateQueued": "Feb 20/18 09:16 PM",
+    "DateSent": "Feb 20/18 09:16 PM",
+    "ToFaxNumber": "16476892276",
+    "RemoteID": "",
+    "ErrorCode": "",
+    "AccountCode": "",
+    "Pages": 1,
+    "EpochTime": "1519183007",
+    "Duration": 1,
+    "Size": 27152
+  }
+}
+```
