@@ -32,7 +32,7 @@ if err != nil {
 // encode the contents of the file as base64
 encoded := base64.StdEncoding.EncodeToString(by)
 
-// here we are sending a single page, but it is still wrapped inside a Files slice
+// here we are sending a single file, but it is still wrapped inside a Files slice
 files := srfax.Files{
 	{filename, encoded},
 }
@@ -42,7 +42,7 @@ if err != nil {
 	log.Fatalln(err)
 }
 
-srfax.PP(resp)
+srfax.PP(resp) // pretty print response to terminal
 ```
 #### Sending a cover page only (no file)
 
@@ -63,6 +63,8 @@ resp, err := client.QueueFax(nil, cfg, opts)
 if err != nil {
 	log.Fatalln(err)
 }
+
+srfax.PP(resp) // pretty print response to terminal
 ```
 
 Output:
