@@ -23,3 +23,31 @@ On a brand new account, no usage, the response from `client.GetFaxUsage()` will 
   "Result": []
 }
 ```
+
+Once you start using the service it'll look something like this:
+
+```json
+{
+  "Status": "Success",
+  "Result": [
+    {
+      "Period": "ALL",
+      "ClientName": "Michael Fridman",
+      "BillingNumber": "mf192@icloud.com",
+      "UserID": 00001,
+      "SubUserID": 0,
+      "NumberOfFaxes": 3,
+      "NumberOfPages": 3
+    },
+    {
+      "Period": "ALL",
+      "ClientName": "Michael Fridman",
+      "BillingNumber": "6476892276",
+      "UserID": 00001,
+      "SubUserID": 0,
+      "NumberOfFaxes": 3,
+      "NumberOfPages": 3
+    }
+  ]
+}
+```
