@@ -4,7 +4,7 @@ See the official [Queue_fax](https://www.srfax.com/api-page/queue_fax/) docs for
 
 ### Working example:
 
-The `client.QueueFax` method takes 2 mandatory arguments, a `[]File` and `QueueCfg`. You can pass `nil` as an argument to `[]File`, but it must be accompanied by `QueueOptions` with a valid `CoverPage`, see example further down for cover page only example.
+The `client.QueueFax` method takes 2 mandatory arguments, a `[]File` and `QueueCfg`. You can pass `nil` as an argument to `[]File`, but it must be accompanied by `QueueOptions` with a valid `CoverPage`, see [example](#sending-a-cover-page-only-no-file) further down for cover page only example.
 
 #### Sending a file
 ```go
