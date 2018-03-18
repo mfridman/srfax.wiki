@@ -23,7 +23,7 @@ if err != nil {
 }
 
 // write out data to a file
-if err := ioutil.WriteFile("sample.pdf", data, 0666); err != nil {
+if err := ioutil.WriteFile("sample.pdf", data, 0644); err != nil {
 	log.Fatalln(err)
 }
 ```
