@@ -32,26 +32,26 @@ Once you start using the service and receive a few faxes the output will be:
   "Status": "Success",
   "Result": [
     {
-      "FileName": "20180220191702-2200-1_1|383722048",
+      "FileName": "20180221122550-3112-4_1|383905882",
       "ReceiveStatus": "Ok",
-      "Date": "Feb 20/18 09:17 PM",
+      "Date": "Feb 21/18 02:25 PM",
+      "CallerID": "8664920362",
+      "RemoteID": "8664920362",
+      "ViewedStatus": "N",
+      "EpochTime": 1519244750,
+      "Pages": 1,
+      "Size": 27008
+    },
+    {
+      "FileName": "20180220203333-1572-1_1|383726044",
+      "ReceiveStatus": "Ok",
+      "Date": "Feb 20/18 10:33 PM",
       "CallerID": "6476892276",
       "RemoteID": "",
       "ViewedStatus": "N",
-      "EpochTime": 1519183022,
+      "EpochTime": 1519187613,
       "Pages": 1,
-      "Size": 28574
-    },
-    {
-      "FileName": "20180220191046-3064-7_1|383721676",
-      "ReceiveStatus": "Ok",
-      "Date": "Feb 20/18 09:10 PM",
-      "CallerID": "6476892276",
-      "RemoteID": "6476892276",
-      "ViewedStatus": "N",
-      "EpochTime": 1519182646,
-      "Pages": 1,
-      "Size": 7236
+      "Size": 28556
     }
   ]
 }
