@@ -56,3 +56,42 @@ Once you start using the service and receive a few faxes the output will be:
   ]
 }
 ```
+
+***
+
+To get all unread inbox items for a single day:
+
+```go
+opts := srfax.InboxOptions{
+	Period:       "RANGE",
+	StartDate:    "20180220",
+	EndDate:      "20180220",
+	ViewedStatus: "UNREAD",
+}
+resp, err := client.GetFaxInbox(opts)
+if err != nil {
+	log.Fatalln(err)
+}
+srfax.PP(resp) 
+```
+
+Output:
+
+```json
+{
+  "Status": "Success",
+  "Result": [
+    {
+      "FileName": "20180220203333-1572-1_1|383726044",
+      "ReceiveStatus": "Ok",
+      "Date": "Feb 20/18 10:33 PM",
+      "CallerID": "6476892276",
+      "RemoteID": "",
+      "ViewedStatus": "N",
+      "EpochTime": 1519187613,
+      "Pages": 1,
+      "Size": 28556
+    }
+  ]
+}
+```
