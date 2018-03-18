@@ -2,7 +2,7 @@ See the official [Retrieve_Fax](https://www.srfax.com/api-page/retrieve_fax/) do
 
 ***
 
-Only a single SRFax job can be retrieved (downloaded) at a time. The download format can be specified in options as either PDF or TIFF; defaults to account settings if unspecified.
+Only a single SRFax job can be retrieved (downloaded) at a time. The download format can be specified with options as either PDF or TIFF; defaults to account settings if unspecified.
 
 An example of retrieving an Inbox (inbound) item, see comments for more details:
 
