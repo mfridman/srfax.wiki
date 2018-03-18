@@ -16,7 +16,8 @@ if err != nil {
 	log.Fatalln(err)
 }
 
-// *RetrieveResp has convenience method to decode the base64-encoded Result string into []byte
+// *RetrieveResp has convenience method to decode 
+// the base64-encoded Result string into []byte
 data, err := resp.DecodeResult()
 if err != nil {
 	log.Fatalln(err)
