@@ -2,21 +2,15 @@ See the official [Get_Fax_Inbox](https://www.srfax.com/api-page/get_fax_inbox/) 
 
 ***
 
-This methods accepts options via `InboxOptions`:
-
 ```go
-opts := srfax.InboxOptions{
-	Period:          "RANGE",    // ALL|RANGE
-	StartDate:       "20170101", // YYYYMMDD
-	EndDate:         "20171231", // YYYYMMDD
-	ViewedStatus:    "UNREAD",   // UNREAD|READ|ALL
-	IncludeSubUsers: "Y",        // "Y" will include all usage by sub users of the account
+resp, err := client.GetFaxInbox()
+if err != nil {
+	log.Fatalln(err)
 }
+srfax.PP(resp)
 ```
 
-***
-
-On a brand new account, no usage, the response from `client.GetFaxInbox()` will be:
+On a brand new account, no usage, output would be:
 
 ```json
 {
@@ -58,6 +52,18 @@ Once you start using the service and receive a few faxes the output will be:
 ```
 
 ***
+
+This methods accepts options via `InboxOptions`, example:
+
+```go
+opts := srfax.InboxOptions{
+	Period:          "RANGE",    // ALL|RANGE
+	StartDate:       "20170101", // YYYYMMDD
+	EndDate:         "20171231", // YYYYMMDD
+	ViewedStatus:    "UNREAD",   // UNREAD|READ|ALL
+	IncludeSubUsers: "Y",        // "Y" will include all usage by sub users of the account
+}
+```
 
 To get all unread inbox items for a single day:
 
