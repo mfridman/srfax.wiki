@@ -2,66 +2,58 @@ See the official [Get_Multifaxstatus](https://www.srfax.com/api-page/get_multifa
 
 ***
 
-This method accepts a single string composed of one or more `FaxDetailsID` separated by pipes, e.g., "383721942|383431056|383721676"
+This method accepts a slice of string composed of one or more `FaxDetailsID`, example:
 
 ```go
-// setup a client
-client, err := srfax.NewClient(srfax.ClientCfg{ID: id, Pwd: pwd})
+resp, err := client.GetMulFaxStatus([]string{"383725982", "389090496", "389090924"})
 if err != nil {
 	log.Fatalln(err)
 }
-
-resp, err := client.GetMulFaxStatus("383721942|383431056|383721676")
-if err != nil {
-	log.Fatalln(err)
-}
-
 srfax.PP(resp)
 ```
 
 Output:
 
-```json
-{
+```json{
   "Status": "Success",
   "Result": [
     {
       "Pages": "1",
-      "EpochTime": "",
+      "EpochTime": "1519187603",
       "Duration": "1",
-      "Size": "21320",
-      "FileName": "20180219212120-5280-1_1|383431056",
-      "SentStatus": "In Progress",
-      "DateQueued": "Feb 19/18 11:21 PM",
-      "DateSent": "",
-      "ToFaxNumber": "6476892276",
+      "Size": "27136",
+      "FileName": "20180220203323_69|383725982",
+      "SentStatus": "Sent",
+      "DateQueued": "Feb 20/18 10:33 PM",
+      "DateSent": "Feb 20/18 10:33 PM",
+      "ToFaxNumber": "16476892276",
       "RemoteID": "",
       "ErrorCode": "",
       "AccountCode": ""
     },
     {
       "Pages": "1",
-      "EpochTime": "",
-      "Duration": "15",
-      "Size": "7236",
-      "FileName": "20180220191046-3064-7_1|383721676",
-      "SentStatus": "In Progress",
-      "DateQueued": "Feb 20/18 09:10 PM",
-      "DateSent": "",
-      "ToFaxNumber": "6476892276",
-      "RemoteID": "6476892276",
+      "EpochTime": "1521426532",
+      "Duration": "17",
+      "Size": "28730",
+      "FileName": "20180318192819_64|389090496",
+      "SentStatus": "Sent",
+      "DateQueued": "Mar 18/18 09:28 PM",
+      "DateSent": "Mar 18/18 09:28 PM",
+      "ToFaxNumber": "16476892276",
+      "RemoteID": "",
       "ErrorCode": "",
       "AccountCode": ""
     },
     {
       "Pages": "1",
-      "EpochTime": "1519183007",
-      "Duration": "1",
-      "Size": "27152",
-      "FileName": "20180220191647_45|383721942",
+      "EpochTime": "1521427316",
+      "Duration": "17",
+      "Size": "28730",
+      "FileName": "20180318194056_58|389090924",
       "SentStatus": "Sent",
-      "DateQueued": "Feb 20/18 09:16 PM",
-      "DateSent": "Feb 20/18 09:16 PM",
+      "DateQueued": "Mar 18/18 09:40 PM",
+      "DateSent": "Mar 18/18 09:41 PM",
       "ToFaxNumber": "16476892276",
       "RemoteID": "",
       "ErrorCode": "",
