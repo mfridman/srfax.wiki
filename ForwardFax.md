@@ -6,12 +6,14 @@ Example below forwards an inbox item with job id 383726044 to the specified numb
 
 ```go
 cfg := srfax.ForwardCfg{
-	FaxDetailsID: "383726044",                            // Either FaxFileName or FaxDetailsID must be supplied
-	Direction:    "IN",                                   // "IN" or "OUT" for inbound or outbound
-	CallerID:     6476892276,                             // sender's fax number (must be 10 digits)
-	SenderEmail:  "mf192@icloud.com",                     // sender's email address
-	FaxType:      "BROADCAST",                            // "SINGLE" or "BROADCAST"
-	ToFaxNumber:  []string{"16476892276", "16476892276"}, // slice of string where each string must be an 11 digit number
+	FaxDetailsID: "383726044",        // Either FaxFileName or FaxDetailsID must be supplied
+	Direction:    "IN",               // "IN" or "OUT" for inbound or outbound
+	CallerID:     6476892276,         // sender's fax number (must be 10 digits)
+	SenderEmail:  "mf192@icloud.com", // sender's email address
+	FaxType:      "BROADCAST",        // "SINGLE" or "BROADCAST"
+
+	// slice of string where each string must be an 11 digit number
+	ToFaxNumber: []string{"16476892276", "16476892276"},
 }
 
 resp, err := client.ForwardFax(cfg)
