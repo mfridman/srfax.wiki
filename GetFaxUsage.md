@@ -2,7 +2,15 @@ See the official [Get_Fax_Usage](https://www.srfax.com/api-page/get_fax_usage/) 
 
 ***
 
-This methods accepts options via `FaxUsageOptions`:
+```go
+resp, err := client.GetFaxUsage()
+if err != nil {
+	log.Fatalln(err)
+}
+srfax.PP(resp)
+```
+
+Optional, this method accepts options via `FaxUsageOptions`:
 
 ```go
 opts := srfax.FaxUsageOptions{
@@ -13,9 +21,7 @@ opts := srfax.FaxUsageOptions{
 }
 ```
 
-***
-
-On a brand new account, no usage, the response from `client.GetFaxUsage()` will be:
+On a brand new account, no usage, the response will be:
 
 ```json
 {
