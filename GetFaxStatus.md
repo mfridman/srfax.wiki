@@ -5,12 +5,6 @@ See the official [Get_faxstatus](https://www.srfax.com/api-page/get_faxstatus/) 
 This method accepts a single argument, the `FaxDetailsID` which is returned from a `QueueFax` or `ForwardFax` operation.
 
 ```go
-// setup a client
-client, err := srfax.NewClient(srfax.ClientCfg{ID: id, Pwd: pwd})
-if err != nil {
-	log.Fatalln(err)
-}
-
 resp, err := client.GetFaxStatus(383721942)
 if err != nil {
 	log.Fatalln(err)
