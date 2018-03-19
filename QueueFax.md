@@ -8,18 +8,12 @@ The `QueueFax` method takes 2 mandatory arguments, a `[]File` and `QueueCfg`. Yo
 
 #### Sending a file
 ```go
-// setup a client
-client, err := srfax.NewClient(srfax.ClientCfg{ID: id, Pwd: pwd})
-if err != nil {
-	log.Fatalln(err)
-}
-
 // all QueueCfg fields are mandatory
 cfg := srfax.QueueCfg{
-	CallerID:    senderNumber,             // sender's fax number, must be 10 digits
-	SenderEmail: "mf192@icloud.com",       // sender's email address
-	FaxType:     "SINGLE",                 // SINGLE|BROADCAST
-	ToFaxNumber: []string{receiverNumber}, // receiver's fax number(s), must be 11 digits
+	CallerID:    6476892276,              // sender's fax number, must be 10 digits
+	SenderEmail: "mf192@icloud.com",      // sender's email address
+	FaxType:     "SINGLE",                // SINGLE|BROADCAST
+	ToFaxNumber: []string{"16476892276"}, // receiver's fax number(s), must be 11 digits
 }
 
 filename := "sample.pdf" // must contain an extension
@@ -32,9 +26,9 @@ if err != nil {
 // encode the contents of the file as base64
 encoded := base64.StdEncoding.EncodeToString(by)
 
-// here we are sending a single file, but it is still wrapped inside a Files slice
-files := srfax.Files{
-	{filename, encoded},
+// here we are sending a single file, but it is still wrapped inside a slice of File
+files := []srfax.File{
+	{Name: filename, Content: encoded},
 }
 
 resp, err := client.QueueFax(files, cfg)
@@ -44,15 +38,25 @@ if err != nil {
 
 srfax.PP(resp) // pretty print response to terminal
 ```
+Output:
+
+```json
+{
+	"Status": "Success",
+	"Result": "389091764"
+}
+```
+
+
 #### Sending a cover page only (no file)
 
 ```go
 // all QueueCfg fields are mandatory
 cfg := srfax.QueueCfg{
-	CallerID:    senderNumber,             // sender's fax number, must be 10 digits
-	SenderEmail: "mf192@icloud.com",       // sender's email address
-	FaxType:     "SINGLE",                 // SINGLE|BROADCAST
-	ToFaxNumber: []string{receiverNumber}, // receiver's fax number, must be 11 digits
+	CallerID:    6476892276,              // sender's fax number, must be 10 digits
+	SenderEmail: "mf192@icloud.com",      // sender's email address
+	FaxType:     "SINGLE",                // SINGLE|BROADCAST
+	ToFaxNumber: []string{"16476892276"}, // receiver's fax number, must be 11 digits
 }
 
 opts := srfax.QueueOptions{
