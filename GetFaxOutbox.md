@@ -2,11 +2,11 @@ See the official [Get_Fax_Outbox](https://www.srfax.com/api-page/get_fax_outbox/
 
 ***
 
-This methods accepts options via `OutboxOptions`:
+This methods accepts options via `OutboxOptions`. These are optional and can be omitted.
 
 ```go
 opts := srfax.OutboxOptions{
-	Period:          "RANGE",    // ALL|RANGE
+	Period:          "RANGE",    // ALL|RANGE (defaults to ALL)
 	StartDate:       "20170101", // YYYYMMDD
 	EndDate:         "20171231", // YYYYMMDD
 	IncludeSubUsers: "Y",        // "Y" will include all usage by sub users of the account
