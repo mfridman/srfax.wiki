@@ -11,9 +11,18 @@ opts := srfax.OutboxOptions{
 	EndDate:         "20171231", // YYYYMMDD
 	IncludeSubUsers: "Y",        // "Y" will include all usage by sub users of the account
 }
+
+resp, err := client.GetFaxOutbox(opts)
+if err != nil {
+	log.Fatal(err)
+}
+
+srfax.PP(resp) // pretty print the output
 ```
 
-On a brand new account, no usage, the response from `client.GetFaxOutbox()` will be:
+Output:
+
+- On a brand new account, no usage, the response from `client.GetFaxOutbox()` will be:
 
 ```json
 {
@@ -21,7 +30,8 @@ On a brand new account, no usage, the response from `client.GetFaxOutbox()` will
   "Result": []
 }
 ```
-Once you start using the service and send a few faxes the output will be:
+
+- Once you start using the service and send a few faxes the output will be:
 
 ```json
 {
