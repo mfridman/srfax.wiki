@@ -18,7 +18,7 @@ if err != nil {
 	log.Fatalln(err)
 }
 
-srfax.PP(resp)
+srfax.PP(resp) // pretty print the output
 ```
 
 Output:
