@@ -2,7 +2,7 @@ See the official [Get_faxstatus](https://www.srfax.com/api-page/get_faxstatus/) 
 
 ***
 
-This method accepts a single argument, the `FaxDetailsID` which is returned from a `QueueFax` or `ForwardFax` operation.
+This method accepts a single argument, the `FaxDetailsID` which is a return value from a `QueueFax` or `ForwardFax` operation.
 
 ```go
 resp, err := client.GetFaxStatus(383721942)
@@ -10,7 +10,7 @@ if err != nil {
 	log.Fatalln(err)
 }
 
-srfax.PP(resp)
+srfax.PP(resp) // pretty print the output
 ```
 
 Output:
