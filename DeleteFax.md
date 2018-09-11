@@ -6,7 +6,7 @@ This method takes a variadic number of fax identifiers, where identifiers can be
 
 The SRFax operation will delete anything so long as a valid FaxDetailsID exists (this is just how the API works), see [ticket #5](https://github.com/mfridman/srfax/issues/5) for more info.
 
-In the example below we're deleting 2 inbound (received) faxes. The direction of the fax is mandatory:
+In the example below we're deleting 2 inbound (received) faxes from the inbox. The direction of the fax is mandatory:
 
 - `srfax.Inbound` (received, incoming) obtained from [GetFaxInbox](https://github.com/mfridman/srfax/wiki/GetFaxInbox)
 
