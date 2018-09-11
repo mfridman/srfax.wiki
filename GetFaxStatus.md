@@ -4,6 +4,9 @@ See the official [Get_faxstatus](https://www.srfax.com/api-page/get_faxstatus/) 
 
 This method accepts a single argument, the `FaxDetailsID` which is a return value from a `QueueFax` or `ForwardFax` operation.
 
+NOTE: this method can only be used for outbound (sent) faxes.
+- otherwise will get error: `"Get_FaxStatus is for Outbound faxes only \/ "`
+
 ```go
 resp, err := client.GetFaxStatus(383721942)
 if err != nil {
